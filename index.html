@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ARPI is a proposed open, interoperable standard for representing, verifying, managing, and exchanging professional identity information in formats readable by AI systems.">
+  <meta name="theme-color" content="#101b2d">
+  <title>ARPI — AI-Readable Professional Identity</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101b2d;
+      --navy-2: #172943;
+      --ink: #172338;
+      --muted: #64748b;
+      --line: #dce4ee;
+      --paper: #ffffff;
+      --wash: #f3f6fa;
+      --blue: #3978d5;
+      --cyan: #56c2d6;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(16, 27, 45, .96);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(12px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-weight: 750; letter-spacing: .11em; }
+    .brand-mark { width: 34px; height: 34px; border: 2px solid var(--cyan); border-radius: 10px; display: grid; place-items: center; color: var(--cyan); font-size: 17px; letter-spacing: 0; }
+    .brand small { display: block; color: #aebdd0; font-size: 9px; letter-spacing: .14em; font-weight: 600; margin-top: -3px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: #d7e1ee; font-size: 13px; text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-links .nav-cta { border: 1px solid rgba(86,194,214,.65); border-radius: 7px; padding: 9px 13px; color: #fff; }
+    .hero { position: relative; overflow: hidden; background: radial-gradient(ellipse at 82% 22%, rgba(57,120,213,.24), transparent 34%), linear-gradient(125deg, #101b2d 0%, #172943 68%, #183a55 100%); color: #fff; padding: 112px 0 106px; }
+    .hero::after { content: ""; position: absolute; width: 520px; height: 520px; right: -190px; bottom: -310px; border: 1px solid rgba(86,194,214,.24); border-radius: 50%; box-shadow: 0 0 0 42px rgba(86,194,214,.035), 0 0 0 86px rgba(86,194,214,.025); }
+    .eyebrow { color: var(--cyan); font-size: 11px; font-weight: 750; letter-spacing: .19em; text-transform: uppercase; }
+    .hero h1 { max-width: 850px; margin: 20px 0 22px; font-size: clamp(42px, 6.5vw, 76px); line-height: 1.06; letter-spacing: -.055em; font-weight: 760; }
+    .hero h1 span { color: var(--cyan); }
+    .hero-lead { max-width: 720px; color: #c4d0df; font-size: clamp(17px, 2vw, 20px); line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 19px; border-radius: 7px; text-decoration: none; font-size: 14px; font-weight: 700; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--cyan); color: #102236; }
+    .button-secondary { border: 1px solid rgba(255,255,255,.3); color: #fff; }
+    .hero-note { margin-top: 25px; color: #9fb0c4; font-size: 12px; }
+    .status-strip { background: #eaf4f7; border-bottom: 1px solid #d5e8ed; }
+    .status-inner { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 15px 0; font-size: 12px; color: #37556a; }
+    .status-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #d49b3d; }
+    section { padding: 92px 0; }
+    .section-kicker { color: var(--blue); font-size: 11px; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
+    h2 { margin: 10px 0 18px; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; letter-spacing: -.04em; color: var(--navy); }
+    .section-intro { max-width: 760px; color: var(--muted); font-size: 17px; }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: start; }
+    .problem-list { display: grid; gap: 14px; margin-top: 10px; }
+    .problem-item { padding: 17px 19px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .problem-item strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 3px; }
+    .problem-item span { color: var(--muted); font-size: 13px; }
+    .callout { padding: 27px; border-radius: 12px; background: var(--navy); color: #fff; }
+    .callout p { margin: 0; color: #d2deeb; font-size: 17px; }
+    .callout strong { color: var(--cyan); }
+    .approach { background: var(--wash); }
+    .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 38px; }
+    .approach-card { min-height: 190px; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+    .number { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+    .approach-card h3 { margin: 13px 0 7px; font-size: 18px; color: var(--navy); }
+    .approach-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .modules-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 38px; }
+    .module { min-height: 124px; padding: 18px; border: 1px solid var(--line); border-radius: 9px; }
+    .module .module-no { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+    .module h3 { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--navy); }
+    .module p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .dual { background: var(--navy); color: #fff; }
+    .dual h2 { color: #fff; }
+    .dual .section-intro { color: #bdcada; }
+    .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 38px; }
+    .dual-card { padding: 30px; border: 1px solid rgba(255,255,255,.16); border-radius: 11px; background: rgba(255,255,255,.045); }
+    .dual-card .tag { color: var(--cyan); font-size: 11px; letter-spacing: .15em; font-weight: 800; }
+    .dual-card h3 { font-size: 28px; margin: 8px 0; }
+    .dual-card p { color: #c2cfdd; font-size: 14px; }
+    .dual-card ul { padding-left: 18px; color: #dce5ef; font-size: 13px; }
+    .bridge { margin: 20px auto 0; max-width: 760px; text-align: center; color: #9fb4ca; font-size: 13px; }
+    .principles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 25px; margin-top: 38px; }
+    .principle { border-top: 2px solid var(--cyan); padding-top: 14px; }
+    .principle h3 { font-size: 15px; margin: 0 0 5px; color: var(--navy); }
+    .principle p { color: var(--muted); font-size: 12px; margin: 0; }
+    .roadmap { background: var(--wash); }
+    .roadmap-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 38px; }
+    .phase { padding: 20px 17px; background: #fff; border: 1px solid var(--line); border-radius: 9px; }
+    .phase span { color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .phase h3 { margin: 8px 0; font-size: 16px; color: var(--navy); }
+    .phase p { color: var(--muted); font-size: 12px; margin: 0; }
+    .founder-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 55px; align-items: center; }
+    .founder-mark { min-height: 260px; border-radius: 13px; background: linear-gradient(140deg, #14243a, #1e4964); display: grid; place-items: center; color: var(--cyan); font-size: clamp(62px, 9vw, 104px); font-weight: 800; letter-spacing: -.08em; }
+    .founder-copy h2 { margin-bottom: 8px; }
+    .founder-role { color: var(--blue); font-size: 12px; text-transform: uppercase; letter-spacing: .13em; font-weight: 800; }
+    .founder-copy p { color: var(--muted); }
+    .document-panel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding: 30px; border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-top: 35px; }
+    .document-panel h3 { margin: 0 0 4px; color: var(--navy); }
+    .document-panel p { margin: 0; color: var(--muted); font-size: 13px; }
+    .document-meta { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    .document-panel .button { background: var(--navy); color: #fff; }
+    .closing { background: #eaf4f7; text-align: center; }
+    .closing h2 { max-width: 800px; margin-left: auto; margin-right: auto; }
+    .closing p { max-width: 700px; margin: 0 auto 25px; color: #526b7d; }
+    footer { padding: 30px 0; background: #0c1625; color: #9aabbe; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    footer strong { color: #e6edf5; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 14px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .modules-grid, .principles-grid { grid-template-columns: repeat(2, 1fr); }
+      .roadmap-list { grid-template-columns: repeat(2, 1fr); }
+      .roadmap-list .phase:last-child { grid-column: span 2; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .hero { padding: 78px 0 76px; }
+      section { padding: 68px 0; }
+      .problem-grid, .dual-grid, .founder-grid { grid-template-columns: 1fr; gap: 25px; }
+      .approach-grid { grid-template-columns: 1fr; }
+      .approach-card { min-height: 0; }
+      .modules-grid, .principles-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .module { min-height: 118px; padding: 14px; }
+      .roadmap-list { grid-template-columns: 1fr; }
+      .roadmap-list .phase:last-child { grid-column: auto; }
+      .founder-mark { min-height: 180px; }
+      .document-panel { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="ARPI home">
+        <span class="brand-mark">A</span>
+        <span>ARPI<small>AI-READABLE PROFESSIONAL IDENTITY</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#approach">Approach</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#arpi-arjts">ARPI + ARJTS</a>
+        <a href="#roadmap">Roadmap</a>
+        <a class="nav-cta" href="#specification">Explore the draft</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">An open standard in development</div>
+        <h1>Make professional identity <span>readable for AI.</span></h1>
+        <p class="hero-lead">ARPI proposes an open, interoperable way to represent, verify, manage, and exchange professional identity — connecting knowledge, capabilities, experience, achievements, and the evidence behind professional claims.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#approach">Discover the ARPI approach</a>
+          <a class="button button-secondary" href="#specification">Read Draft v0.1</a>
+        </div>
+        <div class="hero-note">Designed for portability across platforms, organizations, and AI systems.</div>
+      </div>
+    </section>
+
+    <div class="status-strip">
+      <div class="container status-inner">
+        <span class="status-label"><span class="status-dot"></span> Initial draft — open for discussion</span>
+        <span>Version 0.1</span>
+        <span>December 2026</span>
+        <span>Proposed open standard · Not yet formally adopted</span>
+      </div>
+    </div>
+
+    <section id="problem">
+      <div class="container problem-grid">
+        <div>
+          <div class="section-kicker">The problem</div>
+          <h2>Professional information is fragmented. Understanding it should not be.</h2>
+          <p class="section-intro">Professional identity is spread across CVs, certificates, portfolios, project records, recommendations, and platform profiles. These records are difficult to compare, verify, exchange, and interpret consistently — especially by automated systems.</p>
+        </div>
+        <div class="problem-list">
+          <div class="problem-item"><strong>Fragmented representations</strong><span>Important information is distributed across documents, services, and incompatible formats.</span></div>
+          <div class="problem-item"><strong>Claims without clear evidence</strong><span>Skills and achievements are often presented without showing their source, scope, or verification status.</span></div>
+          <div class="problem-item"><strong>Limited interoperability</strong><span>Profiles are difficult to reuse across employers, learning systems, marketplaces, and AI tools.</span></div>
+          <div class="callout"><p>ARPI's premise: AI needs more than a list of job titles and skills. It needs <strong>structured relationships between capabilities, tasks, experience, outcomes, and evidence.</strong></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="container">
+        <div class="section-kicker">The ARPI approach</div>
+        <h2>From profile data to evidence-supported identity.</h2>
+        <p class="section-intro">ARPI is designed as an interoperable information framework, not another CV template, proprietary talent score, or mandatory assessment method.</p>
+        <div class="approach-grid">
+          <article class="approach-card"><div class="number">01 / REPRESENT</div><h3>Structure professional identity</h3><p>Describe professional context, knowledge, capabilities, tasks, tools, methods, experience, and achievements in a consistent machine-readable form.</p></article>
+          <article class="approach-card"><div class="number">02 / SUPPORT</div><h3>Connect claims to evidence</h3><p>Keep self-declared claims distinct from evidence, verification methods, verification scope, and remaining uncertainty.</p></article>
+          <article class="approach-card"><div class="number">03 / EXCHANGE</div><h3>Enable interoperability</h3><p>Support portability and interpretation across platforms and AI systems while preserving provenance, permissions, and limitations.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <div class="section-kicker">Standard architecture</div>
+        <h2>Twelve connected modules.</h2>
+        <p class="section-intro">The draft organizes professional identity into twelve modules. Implementations can develop incrementally while maintaining a shared architectural model.</p>
+        <div class="modules-grid">
+          <article class="module"><div class="module-no">MODULE 01</div><h3>Identity &amp; Professional Context</h3><p>Professional identity, roles, context, and preferences.</p></article>
+          <article class="module"><div class="module-no">MODULE 02</div><h3>Knowledge Architecture</h3><p>Knowledge domains, concepts, sources, and relationships.</p></article>
+          <article class="module"><div class="module-no">MODULE 03</div><h3>Cognitive &amp; Learning Architecture</h3><p>Learning-related characteristics with identifiable sources.</p></article>
+          <article class="module"><div class="module-no">MODULE 04</div><h3>Capabilities &amp; Competencies</h3><p>Competencies, skills, tasks, tools, and methods.</p></article>
+          <article class="module"><div class="module-no">MODULE 05</div><h3>Experience &amp; Projects</h3><p>Roles, contributions, deliverables, and outcomes.</p></article>
+          <article class="module"><div class="module-no">MODULE 06</div><h3>Evidence &amp; Verification</h3><p>Evidence metadata, verification status, and scope.</p></article>
+          <article class="module"><div class="module-no">MODULE 07</div><h3>Performance &amp; Achievements</h3><p>Results, measurement context, and attribution.</p></article>
+          <article class="module"><div class="module-no">MODULE 08</div><h3>Learning &amp; Development</h3><p>Learning activity and demonstrated learning outcomes.</p></article>
+          <article class="module"><div class="module-no">MODULE 09</div><h3>Behavioral &amp; Collaboration Context</h3><p>Optional, sourced context for professional interaction.</p></article>
+          <article class="module"><div class="module-no">MODULE 10</div><h3>AI Interpretation &amp; Exchange</h3><p>Interpretation, matching, explanation, and uncertainty.</p></article>
+          <article class="module"><div class="module-no">MODULE 11</div><h3>Privacy &amp; Access Control</h3><p>Consent, selective disclosure, and individual control.</p></article>
+          <article class="module"><div class="module-no">MODULE 12</div><h3>Versioning &amp; Governance</h3><p>Change history, specification evolution, and governance.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dual" id="arpi-arjts">
+      <div class="container">
+        <div class="section-kicker">Complementary standards</div>
+        <h2>Describe both sides of professional work.</h2>
+        <p class="section-intro">A meaningful match requires a structured description of the professional and a structured description of the work. ARPI and ARJTS address these complementary perspectives.</p>
+        <div class="dual-grid">
+          <article class="dual-card"><div class="tag">THE PROFESSIONAL</div><h3>ARPI</h3><p>AI-Readable Professional Identity</p><ul><li>Knowledge and capabilities</li><li>Skills, tasks, and methods</li><li>Experience and contributions</li><li>Achievements and supporting evidence</li><li>Uncertainty and verification scope</li></ul></article>
+          <article class="dual-card"><div class="tag">THE OPPORTUNITY</div><h3>ARJTS</h3><p>AI-Readable Job &amp; Task Specification</p><ul><li>Organizational objectives</li><li>Tasks and expected outcomes</li><li>Required competencies and evidence</li><li>Resources and constraints</li><li>Budget and working conditions</li></ul></article>
+        </div>
+        <p class="bridge">Together, ARPI and ARJTS can help AI systems compare requirements with evidence-supported capabilities — and explain gaps, assumptions, and limitations.</p>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="container">
+        <div class="section-kicker">Core principles</div>
+        <h2>Trust must be built into the structure.</h2>
+        <p class="section-intro">The standard's credibility depends not only on what information it represents, but also on how that information is controlled, interpreted, and verified.</p>
+        <div class="principles-grid">
+          <article class="principle"><h3>Individual control</h3><p>People control access to and sharing of their professional identity data.</p></article>
+          <article class="principle"><h3>Evidence-based representation</h3><p>Claims remain distinguishable from the evidence that supports them.</p></article>
+          <article class="principle"><h3>Interoperability</h3><p>Use documented formats and mappings rather than a closed ecosystem.</p></article>
+          <article class="principle"><h3>Transparent AI</h3><p>Interpretations identify sources, assumptions, uncertainty, and limitations.</p></article>
+          <article class="principle"><h3>Privacy by design</h3><p>Support data minimization, purpose limitation, and selective disclosure.</p></article>
+          <article class="principle"><h3>Non-discrimination</h3><p>Avoid unsupported inferences and irrelevant proxies for professional suitability.</p></article>
+          <article class="principle"><h3>Human accountability</h3><p>Humans remain accountable for consequential decisions.</p></article>
+          <article class="principle"><h3>Open development</h3><p>Build through documented contributions and transparent evolution.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap" id="roadmap">
+      <div class="container">
+        <div class="section-kicker">Development roadmap</div>
+        <h2>From concept to practical interoperability.</h2>
+        <p class="section-intro">ARPI is at the initial conceptual and architectural specification stage. The next steps are technical definition, testing, and practical validation.</p>
+        <div class="roadmap-list">
+          <article class="phase"><span>Phase 01</span><h3>Core specification</h3><p>Terminology, principles, architecture, claims, and evidence model.</p></article>
+          <article class="phase"><span>Phase 02</span><h3>Technical specification</h3><p>Formal schemas, identifiers, mappings, and verification metadata.</p></article>
+          <article class="phase"><span>Phase 03</span><h3>Prototype</h3><p>Profile creation, export, evidence references, and AI interpretation.</p></article>
+          <article class="phase"><span>Phase 04</span><h3>Pilot projects</h3><p>Real-world testing of usability, fairness, privacy, and evidence quality.</p></article>
+          <article class="phase"><span>Phase 05</span><h3>Governance &amp; adoption</h3><p>Open contribution procedures and a future independent governance model.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="founder">
+      <div class="container founder-grid">
+        <div class="founder-mark" aria-hidden="true">ARPI</div>
+        <div class="founder-copy">
+          <div class="section-kicker">Initiative</div>
+          <h2>Founder and Originator</h2>
+          <div class="founder-role">Valerii Kosenko · Principal Author</div>
+          <p>ARPI was initiated by Valerii Kosenko, who leads the concept's strategic direction and the development of its initial specification.</p>
+          <p>ARPI is intended to remain independent of any single assessment methodology, recruitment platform, or technology provider. Contributions and future governance responsibilities will be documented according to actual work and responsibility.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="specification" class="approach">
+      <div class="container">
+        <div class="section-kicker">Specification</div>
+        <h2>Start with the draft.</h2>
+        <p class="section-intro">Draft v0.1 presents the initial conceptual and architectural specification. Formal schemas, conformance requirements, licensing, and governance remain open areas for development.</p>
+        <div class="document-panel">
+          <div>
+            <h3>ARPI — Draft v0.1</h3>
+            <p>An Open Standard for Representing, Verifying and Exchanging Professional Capabilities</p>
+            <div class="document-meta">December 2026 · Initial Draft · Open for Discussion</div>
+          </div>
+          <a class="button" href="https://github.com/arpi-standard/website" target="_blank" rel="noopener noreferrer">Project repository ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <div class="section-kicker">An open foundation</div>
+        <h2>Professional identity should be portable, explainable, and evidence-aware.</h2>
+        <p>ARPI aims to provide a shared foundation that individuals, employers, educational institutions, and technology providers can use to represent and interpret professional capabilities more transparently.</p>
+        <a class="button button-primary" href="#specification">Explore the ARPI draft</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>ARPI</strong> · AI-Readable Professional Identity</div>
+      <div>Draft v0.1 · Proposed open standard · Governance not yet established</div>
+      <div>© 2026 ARPI initiative</div>
+    </div>
+  </footer>
+</body>
+</html>

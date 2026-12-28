@@ -10,8 +10,9 @@
   <meta name="description" content="ARPI is a proposed open, interoperable standard for representing, verifying, managing, and exchanging evidence-aware professional identity information in formats readable by AI systems.">
 
   <meta name="author" content="Valerii Kosenko">
-  <meta name="theme-color" content="#101b2d">
+  <meta name="theme-color" content="#092C60">
   <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='88' fill='%23092C60'/%3E%3Cg fill='none' stroke-linecap='round' stroke-width='24'%3E%3Cpath d='M256 72L390 150' stroke='%23FFFFFF'/%3E%3Cpath d='M390 150L390 362' stroke='%2308B4B5'/%3E%3Cpath d='M390 362L256 440' stroke='%230878CF'/%3E%3Cpath d='M256 440L122 362' stroke='%23FFFFFF'/%3E%3Cpath d='M122 362L122 150' stroke='%23FFFFFF'/%3E%3Cpath d='M122 150L256 72' stroke='%230878CF'/%3E%3C/g%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='256' cy='204' r='47'/%3E%3Cpath d='M157 337c7-55 46-86 99-86s92 31 99 86c1 8-5 14-13 14H170c-8 0-14-6-13-14z'/%3E%3C/g%3E%3C/svg%3E">
 
   <link rel="canonical" href="https://arpi-standard.org/">
 
@@ -30,15 +31,15 @@
   <style>
     :root {
       color-scheme: light;
-      --navy: #101b2d;
-      --navy-2: #172943;
+      --navy: #092C60;
+      --navy-2: #123D70;
       --ink: #172338;
       --muted: #64748b;
       --line: #dce4ee;
       --paper: #ffffff;
       --wash: #f3f6fa;
-      --blue: #3978d5;
-      --cyan: #56c2d6;
+      --blue: #0878CF;
+      --cyan: #08B4B5;
       --max: 1160px;
     }
 
@@ -76,7 +77,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(16, 27, 45, .97);
+      background: rgba(9, 44, 96, .97);
       border-bottom: 1px solid rgba(255,255,255,.1);
       backdrop-filter: blur(12px);
     }
@@ -100,16 +101,20 @@
       flex-shrink: 0;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border: 2px solid var(--cyan);
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      color: var(--cyan);
+    .brand-symbol {
+      display: block;
+      width: 43px;
+      height: 43px;
+      flex: 0 0 43px;
+    }
+
+    .brand-wordmark {
+      display: block;
+      color: #fff;
       font-size: 18px;
-      letter-spacing: 0;
+      line-height: 1.15;
+      letter-spacing: .13em;
+      font-weight: 800;
     }
 
     .brand small {
@@ -140,7 +145,7 @@
     }
 
     .nav-links .nav-cta {
-      border: 1px solid rgba(86,194,214,.65);
+      border: 1px solid rgba(8,180,181,.72);
       border-radius: 7px;
       padding: 9px 13px;
       color: #fff;
@@ -192,8 +197,8 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 82% 22%, rgba(57,120,213,.24), transparent 34%),
-        linear-gradient(125deg, #101b2d 0%, #172943 68%, #183a55 100%);
+        radial-gradient(ellipse at 82% 22%, rgba(8,120,207,.24), transparent 34%),
+        linear-gradient(125deg, #092C60 0%, #123D70 68%, #07566D 100%);
       color: #fff;
       padding: 112px 0 105px;
     }
@@ -205,11 +210,11 @@
       height: 520px;
       right: -190px;
       bottom: -310px;
-      border: 1px solid rgba(86,194,214,.24);
+      border: 1px solid rgba(8,180,181,.25);
       border-radius: 50%;
       box-shadow:
-        0 0 0 42px rgba(86,194,214,.035),
-        0 0 0 86px rgba(86,194,214,.025);
+        0 0 0 42px rgba(8,180,181,.035),
+        0 0 0 86px rgba(8,180,181,.025);
       pointer-events: none;
     }
 
@@ -257,8 +262,8 @@
     /* Status */
 
     .status-strip {
-      background: #eaf4f7;
-      border-bottom: 1px solid #d5e8ed;
+      background: #EAF3FC;
+      border-bottom: 1px solid #D4E5F5;
     }
 
     .status-inner {
@@ -781,7 +786,7 @@
     .founder-mark {
       min-height: 260px;
       border-radius: 13px;
-      background: linear-gradient(140deg, #14243a, #1e4964);
+      background: linear-gradient(140deg, #092C60, #0878CF);
       display: grid;
       place-items: center;
       color: var(--cyan);
@@ -857,7 +862,7 @@
     /* Closing */
 
     .closing {
-      background: #eaf4f7;
+      background: #EAF3FC;
       text-align: center;
     }
 
@@ -877,7 +882,7 @@
 
     footer {
       padding: 30px 0;
-      background: #0c1625;
+      background: #062044;
       color: #9aabbe;
       font-size: 11px;
     }
@@ -1013,6 +1018,68 @@
         transition-duration: .01ms !important;
       }
     }
+
+
+    /* ARPI brand system — v1.0 */
+    :root {
+      --navy: #092C60;
+      --navy-2: #123D70;
+      --ink: #172943;
+      --muted: #61748B;
+      --line: #D8E4F0;
+      --paper: #FFFFFF;
+      --wash: #F2F6FB;
+      --blue: #0878CF;
+      --cyan: #08B4B5;
+    }
+
+    .site-header {
+      background: rgba(9, 44, 96, .97);
+      border-bottom-color: rgba(8, 180, 181, .22);
+    }
+
+    .nav-links .nav-cta {
+      border-color: rgba(8, 180, 181, .72);
+      border-radius: 8px;
+    }
+
+    .nav-links .nav-cta:hover {
+      background: rgba(8, 180, 181, .12);
+    }
+
+    .button { border-radius: 8px; }
+    .button-primary { background: var(--cyan); color: #062B4D; }
+    .button-primary:hover { background: #20C4C2; }
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 82% 22%, rgba(8,120,207,.28), transparent 34%),
+        linear-gradient(125deg, #092C60 0%, #123D70 68%, #07566D 100%);
+    }
+
+    .hero::after { border-color: rgba(8,180,181,.25); }
+    .status-strip { background: #EAF3FC; border-bottom-color: #D4E5F5; }
+    .status-dot { background: #D49B3D; box-shadow: 0 0 0 4px rgba(212,155,61,.12); }
+    .approach, .dimensions, .ai-section, .roadmap { background: #F2F6FB; }
+    .cev, .dual { background: #092C60; }
+    .closing { background: #EAF3FC; }
+    .callout { background: #092C60; }
+    .founder-mark {
+      background: linear-gradient(140deg, #092C60, #0878CF);
+      min-height: 260px;
+    }
+    .founder-symbol { width: min(190px, 48%); height: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.12)); }
+    .principle { border-top-color: var(--cyan); }
+    .module, .approach-card, .dimension, .ai-card, .security-card, .phase, .document-panel, .raat-box {
+      border-color: #D8E4F0;
+    }
+    a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; border-radius: 3px; }
+
+    @media (max-width: 650px) {
+      .brand-symbol { width: 38px; height: 38px; flex-basis: 38px; }
+      .brand-wordmark { font-size: 16px; }
+      .brand small { font-size: 8px; letter-spacing: .09em; }
+    }
   </style>
 </head>
 
@@ -1023,9 +1090,30 @@
   <header class="site-header">
     <div class="container nav">
 
-      <a class="brand" href="#top" aria-label="ARPI home">
-        <span class="brand-mark">A</span>
-        <span>
+      <a class="brand" href="#top" aria-label="ARPI — AI-Readable Professional Identity">
+        <svg class="brand-symbol" viewBox="0 0 512 512" role="img" aria-label="ARPI symbol">
+          <g fill="none" stroke-linecap="round" stroke-width="24">
+            <path d="M256 72L390 150" stroke="#FFFFFF"/>
+            <path d="M390 150L390 362" stroke="#08B4B5"/>
+            <path d="M390 362L256 440" stroke="#0878CF"/>
+            <path d="M256 440L122 362" stroke="#FFFFFF"/>
+            <path d="M122 362L122 150" stroke="#FFFFFF"/>
+            <path d="M122 150L256 72" stroke="#0878CF"/>
+          </g>
+          <g>
+            <circle cx="256" cy="72" r="38" fill="#FFFFFF"/>
+            <circle cx="390" cy="150" r="38" fill="#08B4B5"/>
+            <circle cx="390" cy="362" r="38" fill="#0878CF"/>
+            <circle cx="256" cy="440" r="38" fill="#08B4B5"/>
+            <circle cx="122" cy="362" r="38" fill="#FFFFFF"/>
+            <circle cx="122" cy="150" r="38" fill="#0878CF"/>
+          </g>
+          <g fill="#FFFFFF">
+            <circle cx="256" cy="204" r="47"/>
+            <path d="M157 337c7-55 46-86 99-86s92 31 99 86c1 8-5 14-13 14H170c-8 0-14-6-13-14z"/>
+          </g>
+        </svg>
+        <span class="brand-wordmark">
           ARPI
           <small>AI-READABLE PROFESSIONAL IDENTITY</small>
         </span>
@@ -1874,7 +1962,28 @@
       <div class="container founder-grid">
 
         <div class="founder-mark" aria-hidden="true">
-          ARPI
+          <svg class="founder-symbol" viewBox="0 0 512 512">
+            <g fill="none" stroke-linecap="round" stroke-width="24">
+              <path d="M256 72L390 150" stroke="#FFFFFF"/>
+              <path d="M390 150L390 362" stroke="#08B4B5"/>
+              <path d="M390 362L256 440" stroke="#0878CF"/>
+              <path d="M256 440L122 362" stroke="#FFFFFF"/>
+              <path d="M122 362L122 150" stroke="#FFFFFF"/>
+              <path d="M122 150L256 72" stroke="#0878CF"/>
+            </g>
+            <g>
+              <circle cx="256" cy="72" r="38" fill="#FFFFFF"/>
+              <circle cx="390" cy="150" r="38" fill="#08B4B5"/>
+              <circle cx="390" cy="362" r="38" fill="#0878CF"/>
+              <circle cx="256" cy="440" r="38" fill="#08B4B5"/>
+              <circle cx="122" cy="362" r="38" fill="#FFFFFF"/>
+              <circle cx="122" cy="150" r="38" fill="#0878CF"/>
+            </g>
+            <g fill="#FFFFFF">
+              <circle cx="256" cy="204" r="47"/>
+              <path d="M157 337c7-55 46-86 99-86s92 31 99 86c1 8-5 14-13 14H170c-8 0-14-6-13-14z"/>
+            </g>
+          </svg>
         </div>
 
         <div class="founder-copy">

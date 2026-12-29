@@ -51,7 +51,7 @@ ARPI is intended as an infrastructure and standardization initiative, not as a r
 The conceptual and architectural documentation is maintained in a separate repository.
 
 - [ARPI Specifications Repository](https://github.com/arpi-standard/specification)
-- [ARPI Concept and Architecture — Draft v0.1](https://github.com/arpi-standard/specification/blob/main/ARPI-Concept-and-Architecture-Draft-v0.1.md)
+- [ARPI Concept and Architecture — Draft v0.2](https://github.com/arpi-standard/specification/blob/main/ARPI-Concept-and-Architecture-Draft-v0.2.md)
 
 The specification repository is the primary source for the evolving conceptual and technical documentation.
 
